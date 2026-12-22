@@ -1,0 +1,37 @@
+title: Data Staged for Exfiltration with Tar Archive Creation (Sysmon 1)
+id: 19cefe7b-9fbf-4bd0-85f2-398e4a477171
+status: experimental
+description: |
+  Detects the built-in Windows tar.exe creating an archive
+  (compression flags present) — the collection/staging step that
+  turns a directory of loot into one file ready for exfiltration.
+  tar.exe ships with Windows 10+, so its archiving use on a user
+  workstation is uncommon outside developer workflows. Authored for
+  the Sigma Detections portfolio against Splunk BOTS v3 telemetry:
+  on FYODOR-L the intruder ran "tar.exe -cvzf archive.tar *" from
+  the implant's working directory on 2018-08-20
+  (splunk-bots-investigations, scenario 04). The converted SPL was
+  executed in Splunk against BOTS v3 and matched that event — see
+  TESTING.md.
+references:
+  - https://attack.mitre.org/techniques/T1560/001/
+  - https://github.com/splunk/botsv3
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.collection
+  - attack.t1560.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\tar.exe'
+  selection_create:
+    CommandLine|contains:
+      - ' -c'
+      - ' --create'
+  condition: selection_image and selection_create
+level: medium
+falsepositives:
+  - Developers and administrators legitimately archiving files with the built-in tar — common enough that this rule should alert at medium and be triaged on parent process and working directory

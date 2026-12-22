@@ -1,0 +1,38 @@
+title: UAC Bypass via Ms-Settings Registry Hijack — Fodhelper Pattern (Sysmon 13)
+id: c7af46dd-15f3-4983-b926-291191e4744f
+status: test
+description: |
+  Detects a write to the per-user ms-settings protocol handler key
+  (HKCU\...\Classes\ms-settings\Shell\Open\command), the registry
+  hijack that makes fodhelper.exe auto-elevate and run an
+  attacker-chosen command with high integrity — a well-known UAC
+  bypass (T1548.002). Legitimate software essentially never writes
+  this key. Authored for the Sigma Detections portfolio against
+  Splunk BOTS v3 telemetry: powershell.exe hijacked this key in two
+  actions on FYODOR-L on 2018-08-20 (four Sysmon 13 events: the
+  (Default) value set to a second-stage PowerShell launcher, and the
+  DelegateExecute value emptied, at 10:07 and 11:32 UTC) —
+  the fodhelper executions in scenario 04 of the
+  splunk-bots-investigations project are the follow-through of this
+  write. The converted SPL was executed in Splunk against BOTS v3
+  and matched all four events — see TESTING.md.
+references:
+  - https://attack.mitre.org/techniques/T1548/002/
+  - https://github.com/splunk/botsv3
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.privilege_escalation
+  - attack.defense_evasion
+  - attack.t1548.002
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    EventID: 13
+    TargetObject|contains: '\ms-settings\Shell\Open\command'
+  condition: selection
+level: high
+falsepositives:
+  - Rare: a handful of legitimate per-user protocol-handler installers touch ms-settings keys; the Details value (what will be executed) separates those from this pattern immediately

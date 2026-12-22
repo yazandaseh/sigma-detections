@@ -1,0 +1,56 @@
+title: Registry Value Written Containing a Staged PowerShell Payload (Sysmon 13)
+id: c4328701-bc7a-4256-be6e-155ddaf64171
+status: experimental
+description: |
+  Detects a registry value whose data is itself a PowerShell
+  launcher: the written Details contain an encoded-command switch, a
+  Base64 decode call, an in-memory execution primitive, or a read of
+  a payload from another registry value ("gp HKCU:...", i.e.
+  Get-ItemProperty). This is the fileless persistence pattern where
+  the registry is both the storage and the launcher — nothing touches
+  disk as a script file. Authored for the Sigma Detections portfolio
+  against Splunk BOTS v3 telemetry: on FYODOR-L, the ms-settings
+  hijack value written on 2018-08-20 contained
+  "$x=$((gp HKCU:Software\Microsoft\Windows Update).Update);
+  powershell -NoP -NonI -W Hidden -enc $x" — a launcher that pulls a
+  second Base64 payload out of the "Windows Update" registry value
+  (splunk-bots-investigations, scenario 02). The converted SPL was
+  executed in Splunk against BOTS v3 and matched both writes — see
+  TESTING.md. Complements
+  win_sysmon_service_install_encoded_powershell.yml, which covers
+  the same payload markers in service ImagePath values specifically.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1027/
+  - https://github.com/splunk/botsv3
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.defense_evasion
+  - attack.t1547.001
+  - attack.t1059.001
+  - attack.t1027
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    EventID: 13
+  selection_payload:
+    Details|contains:
+      - 'FromBase64String'
+      - ' -enc '
+      - ' -EncodedCommand'
+      - 'IEX'
+      - 'gp HKCU:'
+      - 'gp HKLM:'
+      - 'Get-ItemProperty'
+  filter_av_imagepaths:
+    TargetObject|endswith: '\ImagePath'
+  condition: selection and selection_payload and not filter_av_imagepaths
+level: high
+falsepositives:
+  - Very rare: some installers store encoded blobs in registry values, but a stored value containing a PowerShell launcher string is not a normal installer pattern

@@ -1,0 +1,45 @@
+title: PsExec-Style Named Pipe Connected (Sysmon 18)
+id: 508ab259-385a-440c-a95e-626e6b91e9d7
+status: experimental
+description: |
+  Detects a connection to the named pipes used by PsExec-style
+  remote execution: \ntsvcs (the service control manager pipe that
+  the Metasploit psexec pattern connects to immediately before
+  writing a service ImagePath — see the companion rule
+  win_sysmon_service_install_encoded_powershell.yml) and \PSEXESVC
+  (Sysinternals PsExec and its many reimplementations).
+  Authored for the Sigma Detections portfolio.
+  TEST STATUS, stated honestly: this rule is SAMPLE-MATCHED and
+  CONVERTED ONLY. It was field-checked against the public capture
+  analysis/samples/LM_sysmon_psexec_smb_meterpreter.evtx (in the
+  home-soc-lab project), whose Sysmon Event ID 18 records the System
+  process connecting to pipe "\ntsvcs" at 2019-04-30 20:26:51 UTC —
+  one second before the malicious service ImagePath write of
+  INV-003. It could NOT be executed against BOTS v3 in Splunk
+  because that dataset's Sysmon capture contains no Event ID 17 or
+  18 events at all (verified by an EventID census of the index), so
+  no live-SIEM match is claimed. See TESTING.md.
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+  - https://attack.mitre.org/techniques/T1569/002/
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.lateral_movement
+  - attack.t1021.002
+  - attack.t1569.002
+logsource:
+  category: pipe_connected
+  product: windows
+detection:
+  selection:
+    PipeName:
+      - '\ntsvcs'
+      - '\PSEXESVC'
+      - '\PSEXESVC-*'
+  condition: selection
+level: high
+falsepositives:
+  - Legitimate Sysinternals PsExec use by IT administrators — real but should be confined to admin workstations and jump hosts
+  - The \ntsvcs pipe is also connected by legitimate remote service management (e.g. services.msc from an admin workstation); source host and timing against service-install events are the triage keys

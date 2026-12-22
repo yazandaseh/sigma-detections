@@ -1,0 +1,47 @@
+title: Local Account Created and Granted Administrators via Net.exe (Sysmon 1)
+id: 2f4fdb90-4934-4750-b39f-45d8c9e8d7ef
+status: test
+description: |
+  Detects the classic two-command persistence pair run with net.exe /
+  net1.exe: "net user <name> <password> /add" followed by
+  "net localgroup administrators <name> /add". Attackers use it to
+  plant a named local administrator that survives removal of the
+  original implant. Authored for the Sigma Detections portfolio
+  against Splunk BOTS v3 telemetry: on FYODOR-L the intruder created
+  the account "svcvnc" with a hardcoded password and promoted it to
+  local Administrators on 2018-08-20 (splunk-bots-investigations,
+  scenario 04). The converted SPL was executed in Splunk against
+  BOTS v3 and matched both commands — see TESTING.md. Pair with
+  win_security_local_account_created.yml, which sees the same act in
+  the Security log (4720/4732).
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+  - https://attack.mitre.org/techniques/T1078/003/
+  - https://github.com/splunk/botsv3
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.persistence
+  - attack.t1136.001
+  - attack.t1078.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_user_add:
+    CommandLine|contains|all:
+      - ' user '
+      - ' /add'
+  selection_group_add:
+    CommandLine|contains|all:
+      - ' localgroup '
+      - 'administrators'
+      - ' /add'
+  condition: selection_image and (selection_user_add or selection_group_add)
+level: high
+falsepositives:
+  - Manual account administration by IT staff — legitimate use exists but should come from admin workstations during change windows; the account name and parent process are the triage keys

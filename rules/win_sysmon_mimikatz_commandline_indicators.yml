@@ -1,0 +1,49 @@
+title: Mimikatz Command-Line Indicators (Sysmon 1)
+id: f6a2f6da-5719-4258-92fd-e0a69f215ac1
+status: experimental
+description: |
+  Detects process command lines containing Mimikatz module/function
+  invocations (sekurlsa::logonpasswords, vault::cred, lsadump::*,
+  token::elevate and similar) or an image renamed to a Mimikatz-like
+  filename. This catches the interactive / scripted use of Mimikatz
+  that the LSASS-access and DLL-load rules in this library see from
+  the telemetry side. Authored for the Sigma Detections portfolio.
+  TEST RESULT, stated honestly: the converted SPL was executed in
+  Splunk against the full BOTS v3 dataset and matched 0 events — the
+  dataset contains no literal Mimikatz command lines (its credential
+  theft is fileless/in-memory, which is exactly why the companion
+  rules key on LSASS access and DLL loads instead), and neither EVTX
+  sample capture includes a Mimikatz process creation (the standalone
+  mimikatz.exe capture is a Sysmon 10 event only). The rule is kept
+  because the strings are high-fidelity where Sysmon 1 telemetry
+  exists; see TESTING.md.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+  - https://attack.mitre.org/techniques/T1059/
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.credential_access
+  - attack.execution
+  - attack.t1003.001
+  - attack.t1059
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_cli:
+    CommandLine|contains:
+      - 'sekurlsa::'
+      - 'lsadump::'
+      - 'vault::cred'
+      - 'kerberos::'
+      - 'token::elevate'
+      - 'Invoke-Mimikatz'
+      - 'mimikatz'
+  selection_image:
+    Image|contains: 'mimikatz'
+  condition: selection_cli or selection_image
+level: high
+falsepositives:
+  - Red-team and security-research activity on instrumented lab machines (expected there; alert everywhere else)
+  - Security tooling documentation or scripts that merely quote the strings — the Image/CommandLine context separates reading about Mimikatz from running it

@@ -1,0 +1,47 @@
+title: LSASS Memory Access by a Non-System Process (Sysmon 10)
+id: f5c9e587-7475-4a68-9c3c-bda19f33fdc7
+status: experimental
+description: |
+  Detects a process that is not a core Windows binary opening a handle
+  to lsass.exe with memory-read access rights — the core telemetry of
+  LSASS credential dumping (Mimikatz sekurlsa::logonpasswords and
+  similar). Developed for the Home SOC Lab project (INV-002); fires on
+  analysis/samples/babyshark_mimikatz_powershell.evtx, where
+  powershell.exe opened lsass.exe twice with GrantedAccess 0x1010, and
+  on analysis/samples/sysmon_10_lsass_mimikatz_sekurlsa_logonpasswords.evtx,
+  where mimikatz.exe did the same with a call trace returning into
+  mimikatz.exe. See detections/DETECTION_NOTES.md.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x00001010'   # PROCESS_VM_READ | PROCESS_QUERY_LIMITED_INFORMATION (observed in both samples)
+      - '0x00001410'
+      - '0x00001438'
+      - '0x0000143a'
+      - '0x001f3fff'
+      - '0x001f1ffa'
+  filter_system_sources:
+    SourceImage:
+      - 'C:\Windows\System32\svchost.exe'
+      - 'C:\Windows\System32\services.exe'
+      - 'C:\Windows\System32\wininit.exe'
+      - 'C:\Windows\System32\csrss.exe'
+      - 'C:\Windows\System32\lsass.exe'
+  condition: selection and not filter_system_sources
+level: high
+falsepositives:
+  - Antivirus / EDR products and Windows Error Reporting occasionally open LSASS; allow-list by SourceImage hash/signature in production
+  - Administrative debugging tools (ProcDump used deliberately by admins) — still worth a ticket in most environments

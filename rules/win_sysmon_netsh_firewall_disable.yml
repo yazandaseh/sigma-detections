@@ -1,0 +1,36 @@
+title: Windows Firewall Disabled via Netsh (Sysmon 1)
+id: 59c25e12-2902-43a7-a253-fe76c9a707fa
+status: test
+description: |
+  Detects netsh.exe turning the Windows Firewall off for all profiles
+  ("netsh advfirewall set allprofiles state off") — a defence-impairment
+  step attackers take immediately after gaining execution so C2 and
+  lateral-movement traffic is not blocked by the host firewall.
+  Authored for the Sigma Detections portfolio against Splunk BOTS v3
+  telemetry: on host FYODOR-L the intruder ran exactly this command
+  from the implant's PowerShell process tree on 2018-08-20 (see the
+  companion splunk-bots-investigations project, scenario 04). The
+  converted SPL was executed in Splunk against BOTS v3 and matched
+  that event — see TESTING.md.
+references:
+  - https://attack.mitre.org/techniques/T1562/004/
+  - https://github.com/splunk/botsv3
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.defense_evasion
+  - attack.t1562.004
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\netsh.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'advfirewall set'
+      - 'state off'
+  condition: selection_image and selection_cli
+level: high
+falsepositives:
+  - Deliberate firewall troubleshooting by administrators — should be change-controlled and rare outside maintenance windows

@@ -1,0 +1,32 @@
+title: Windows Security Audit Log Cleared (Event ID 1102)
+id: 77bdf6f1-c69c-4239-83ef-0dd148a4d799
+status: experimental
+description: |
+  Detects clearing of the Windows Security event log (Event ID 1102),
+  a defence-evasion action that destroys the primary evidence source
+  for authentication attacks. Developed for the Home SOC Lab project;
+  the public sample analysis/samples/kerberos_pwd_spray_4771.evtx
+  opens with a 1102 on the domain controller recorded nine seconds
+  before the Kerberos password-spraying events in the same excerpt —
+  exactly the sequencing this rule exists to catch, and a reminder to
+  forward logs off-host (as the lab's Wazuh setup does) so a cleared
+  local log does not mean lost evidence. See
+  detections/DETECTION_NOTES.md.
+references:
+  - https://attack.mitre.org/techniques/T1070/002/
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.defense_evasion
+  - attack.t1070.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+level: high
+falsepositives:
+  - Deliberate log rotation/clearing by administrators during maintenance — rare, and should be change-controlled; any 1102 outside a change window merits review

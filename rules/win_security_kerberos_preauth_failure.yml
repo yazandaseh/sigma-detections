@@ -1,0 +1,36 @@
+title: Kerberos Pre-Authentication Failure (Wrong Password)
+id: 18a6a8de-8296-46a3-b416-25f89adffaa5
+name: kerberos_preauth_failed
+status: experimental
+description: |
+  Base rule for the password-spraying correlation in
+  win_security_kerberos_password_spraying.yml. Matches a single
+  Kerberos pre-authentication failure (Event ID 4771, status 0x18 =
+  pre-auth failed / wrong password against an existing account).
+  Individually low fidelity — a user typo produces the same event —
+  which is exactly why the alerting logic lives in the correlation
+  rule that counts distinct target accounts per source IP. Developed
+  for the Home SOC Lab project from the public sample
+  analysis/samples/kerberos_pwd_spray_4771.evtx, in which the
+  Administrator and "backdoor" accounts produced 4771/0x18 events from
+  172.16.66.1 inside a nine-second spray window. See
+  detections/DETECTION_NOTES.md and analysis/output/.
+references:
+  - https://attack.mitre.org/techniques/T1110/003/
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.credential_access
+  - attack.t1110.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4771
+    Status: '0x18'
+  condition: selection
+level: low
+falsepositives:
+  - Individual password typos by legitimate users (expected constantly; this rule should not alert on its own)

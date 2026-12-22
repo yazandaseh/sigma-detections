@@ -1,0 +1,47 @@
+title: Service Installed With Encoded PowerShell ImagePath — PsExec-Style Execution (Sysmon 13)
+id: 318872b3-2fe7-4dc7-9c5e-8cda7b046865
+status: experimental
+description: |
+  Detects a Windows service whose ImagePath registry value launches an
+  encoded / hidden PowerShell payload — the service-execution pattern
+  used by PsExec-style lateral movement and by the Metasploit
+  psexec / powershell-payload service template. Developed for the
+  Home SOC Lab project (INV-003); fires on
+  analysis/samples/LM_sysmon_psexec_smb_meterpreter.evtx, where
+  services.exe wrote the ImagePath of a new service named "hello" with
+  a command line invoking powershell.exe -nop -w hidden -noni and a
+  gzip/Base64 Meterpreter stager, one second after the \ntsvcs
+  service-control-manager pipe connected. See
+  detections/DETECTION_NOTES.md.
+references:
+  - https://attack.mitre.org/techniques/T1569/002/
+  - https://attack.mitre.org/techniques/T1021/002/
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.lateral_movement
+  - attack.execution
+  - attack.t1569.002
+  - attack.t1021.002
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_registry:
+    EventID: 13
+    TargetObject|contains: '\System\CurrentControlSet\services\'
+    TargetObject|endswith: '\ImagePath'
+  selection_payload:
+    Details|contains:
+      - 'powershell'
+      - 'FromBase64String'
+      - '-enc'
+      - 'IEX'
+  filter_legit_installers:
+    Image:
+      - 'C:\Windows\System32\msiexec.exe'
+  condition: selection_registry and selection_payload and not filter_legit_installers
+level: critical
+falsepositives:
+  - Rare: a small number of legitimate management agents install services with PowerShell-based ImagePath values; none use Base64/gzip stagers

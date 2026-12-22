@@ -1,0 +1,40 @@
+title: Local User Account Created or Added to Administrators Group (Security 4720/4732)
+id: b1b491d8-7a85-4bc2-9e5c-6dce6b2dc1de
+status: test
+description: |
+  Detects local account creation in the Windows Security log
+  (Event ID 4720) and additions of a member to the local
+  Administrators group (Event ID 4732 where the target group is
+  Administrators). This is the audit-log view of the act that
+  win_sysmon_net_account_creation_admin_grant.yml sees at process
+  level; the two rules corroborate each other. Authored for the
+  Sigma Detections portfolio against Splunk BOTS v3 telemetry: the
+  dataset's Security log for FYODOR-L contains the 4720 that created
+  "svcvnc" and two 4732 events in the same minute (2018-08-20
+  10:08 UTC), matching the net.exe commands in scenario 04 of the
+  splunk-bots-investigations project. The converted SPL was executed
+  in Splunk against BOTS v3 — see TESTING.md for the field-extraction
+  caveat that applies to this dataset (no Windows TA installed).
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+  - https://attack.mitre.org/techniques/T1078/003/
+  - https://github.com/splunk/botsv3
+author: Yazan Daseh
+date: 2026-12-22
+tags:
+  - attack.persistence
+  - attack.t1136.001
+  - attack.t1078.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_create:
+    EventID: 4720
+  selection_admin_group_add:
+    EventID: 4732
+    TargetUserName: 'Administrators'
+  condition: selection_create or selection_admin_group_add
+level: medium
+falsepositives:
+  - Routine provisioning of local accounts by IT (helpdesk tooling usually creates accounts through a small set of SubjectUserName values — allow-list those, not the event)
