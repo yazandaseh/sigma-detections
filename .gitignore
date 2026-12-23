@@ -1,0 +1,5 @@
+# Local tooling / scratch only — the repo is rules/, converted/, evidence/, README.md, TESTING.md
+.venv/
+__pycache__/
+*.pyc
+work/
