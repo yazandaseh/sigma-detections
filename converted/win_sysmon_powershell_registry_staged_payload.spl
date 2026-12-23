@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=13 EventCode=13 (Details IN ("*FromBase64String*", "* -enc *", "* -EncodedCommand*", "*IEX*", "*gp HKCU:*", "*gp HKLM:*", "*Get-ItemProperty*")) NOT TargetObject="*\\ImagePath"

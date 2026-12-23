@@ -1,0 +1,1 @@
+source="WinEventLog:Security" Channel="Security" EventCode=1102

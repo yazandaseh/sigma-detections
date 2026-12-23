@@ -1,0 +1,1 @@
+source="WinEventLog:Security" Channel="Security" (EventCode=4720 OR (EventCode=4732 TargetUserName="Administrators"))

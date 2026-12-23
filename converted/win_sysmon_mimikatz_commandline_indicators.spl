@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 (CommandLine IN ("*sekurlsa::*", "*lsadump::*", "*vault::cred*", "*kerberos::*", "*token::elevate*", "*Invoke-Mimikatz*", "*mimikatz*") OR Image="*mimikatz*")

@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 (Image IN ("*\\net.exe", "*\\net1.exe")) ((CommandLine="* user *" CommandLine="* /add*") OR (CommandLine="* localgroup *" CommandLine="*administrators*" CommandLine="* /add*"))

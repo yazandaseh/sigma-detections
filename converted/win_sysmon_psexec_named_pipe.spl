@@ -1,0 +1,1 @@
+PipeName IN ("\\ntsvcs", "\\PSEXESVC", "\\PSEXESVC-*")

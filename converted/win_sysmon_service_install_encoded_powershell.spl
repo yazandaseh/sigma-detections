@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=13 EventCode=13 TargetObject="*\\System\\CurrentControlSet\\services\\*" TargetObject="*\\ImagePath" (Details IN ("*powershell*", "*FromBase64String*", "*-enc*", "*IEX*")) NOT Image="C:\\Windows\\System32\\msiexec.exe"
