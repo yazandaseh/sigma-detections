@@ -1,0 +1,29 @@
+Parsing Sigma rules
+Checking Sigma rules
+=== Issues ===
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_security_audit_log_cleared.yml tag=attack.defense_evasion
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_security_audit_log_cleared.yml tag=attack.t1070.002
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_security_kerberos_preauth_failure.yml tag=attack.credential_access
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_security_kerberos_password_spraying.yml tag=attack.credential_access
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_lsass_access_by_non_system_process.yml tag=attack.credential_access
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_powershell_credential_dll_load.yml tag=attack.credential_access
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_service_install_encoded_powershell.yml tag=attack.lateral_movement
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_fodhelper_ms_settings_registry_hijack.yml tag=attack.privilege_escalation
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_fodhelper_ms_settings_registry_hijack.yml tag=attack.defense_evasion
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_netsh_firewall_disable.yml tag=attack.defense_evasion
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_netsh_firewall_disable.yml tag=attack.t1562.004
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_powershell_registry_staged_payload.yml tag=attack.defense_evasion
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_mimikatz_commandline_indicators.yml tag=attack.credential_access
+issue=InvalidATTACKTagIssue severity=medium description=Invalid MITRE ATT&CK tagging rule=/home/hatch/workspace/soc-portfolio/sigma-detections/rules/win_sysmon_psexec_named_pipe.yml tag=attack.lateral_movement
+
+=== Summary ===
+Found 0 errors, 0 condition errors and 14 issues.
+No rule errors found.
+No condition errors found.
+
+Validation issue summary:
++-------+-----------------------+----------+------------------------------+
+| Count | Issue                 | Severity | Description                  |
++-------+-----------------------+----------+------------------------------+
+| 14    | InvalidATTACKTagIssue | MEDIUM   | Invalid MITRE ATT&CK tagging |
++-------+-----------------------+----------+------------------------------+

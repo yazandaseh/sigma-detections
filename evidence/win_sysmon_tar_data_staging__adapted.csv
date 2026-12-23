@@ -1,0 +1,2 @@
+"_time",host,user,image,"command_line"
+"2018-08-20 11:52:16.000 UTC","FYODOR-L","NT AUTHORITY\SYSTEM","C:\Windows\System32\tar.exe","""C:\Windows\system32\tar.exe"" -cvzf archive.tar *"

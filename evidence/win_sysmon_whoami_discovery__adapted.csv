@@ -1,0 +1,4 @@
+host,user,"parent_image","command_line",count
+"FYODOR-L","AzureAD\FyodorMalteskesko","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe","""C:\Windows\system32\whoami.exe"" /groups",4
+"FYODOR-L","AzureAD\FyodorMalteskesko","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe","""C:\Windows\system32\whoami.exe""",1
+"FYODOR-L","NT AUTHORITY\SYSTEM","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe","""C:\Windows\system32\whoami.exe""",1

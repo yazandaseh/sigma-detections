@@ -1,0 +1,5 @@
+"_time",host,user,image,"command_line"
+"2018-08-20 10:08:35.000 UTC","FYODOR-L","AzureAD\FyodorMalteskesko","C:\Windows\System32\net1.exe","C:\Windows\system32\net1 localgroup administrators svcvnc /add"
+"2018-08-20 10:08:35.000 UTC","FYODOR-L","AzureAD\FyodorMalteskesko","C:\Windows\System32\net.exe","""C:\Windows\system32\net.exe"" localgroup administrators svcvnc /add"
+"2018-08-20 10:08:17.000 UTC","FYODOR-L","AzureAD\FyodorMalteskesko","C:\Windows\System32\net1.exe","C:\Windows\system32\net1 user /add svcvnc Password123!"
+"2018-08-20 10:08:17.000 UTC","FYODOR-L","AzureAD\FyodorMalteskesko","C:\Windows\System32\net.exe","""C:\Windows\system32\net.exe"" user /add svcvnc Password123!"
